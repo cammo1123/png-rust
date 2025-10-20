@@ -14,6 +14,12 @@ pub trait ByteOrderNum: Sized {
     fn read<B: ByteOrder>(bytes: &[u8]) -> Self;
 }
 
+impl ByteOrderNum for u8 {
+    fn read<B: ByteOrder>(bytes: &[u8]) -> Self {
+        bytes[0]
+    }
+}
+
 impl ByteOrderNum for u16 {
     fn read<B: ByteOrder>(bytes: &[u8]) -> Self {
         B::read_u16(bytes)
